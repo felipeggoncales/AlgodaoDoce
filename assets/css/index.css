@@ -1,0 +1,221 @@
+/* IMPORTANDO FONTE */
+
+@import url(https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap);
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    font-size: 18px;
+    font-family: "Roboto", sans-serif;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-header: rgb(195, 222, 255);
+    --bg-main: rgb(255, 230, 247);
+    --bg-footer: rgb(197, 255, 207);
+}
+
+/* PADDING PADRÃO */
+
+header, footer, main {
+    padding: 30px;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    background-color: var(--bg-header);
+
+    & i {
+        font-size: 1.3rem;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover {
+            scale: 1.05;
+        }
+    }
+
+    & h1 {
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
+}
+
+/* MAIN */
+
+main {
+    background-color: var(--bg-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 90.5vh;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+
+    & p {
+        flex: 1;
+        font-weight: 300;
+    }
+}
+
+.cnt-l {
+    flex-direction: row-reverse;
+}
+
+.img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: black;  
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;  
+}
+
+.img-1 {
+    background-image: url('../img/alg-doce.jfif');
+}
+
+.img-2 {
+    background-image: url('../img/alg-doce.jpg');
+}
+
+.img-3 {
+    background-image: url('../img/alg-doce2.avif');
+}
+
+
+/* FOOTER */
+
+footer {
+    background-color: var(--bg-footer);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    & p {
+        font-size: 0.85rem;
+    }
+}
+
+/* OVERLAY E MENU */
+
+.menu {
+    display: none;
+    background-color: var(--bg-header);
+    width: 220px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    padding: 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    animation: showMenu 1s;
+
+    & i {
+        font-size: 1.2rem;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover {
+            font-size: 1.3rem;
+        }
+    }
+
+    & ul {
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        justify-content: center;
+    
+        & li {
+            font-size: 0.9rem;
+            cursor: pointer;
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+/* ANIMAÇÃO MOSTRAR MENU SAINDO DA ESQUERDA */
+
+@keyframes showMenu {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 0;
+    }
+}
+
+/* ANIMAÇÃO HIDDE MENU */
+
+@keyframes hideMenu {
+    0% {
+        left: 0
+    }
+
+    100% {
+        left: -100%;
+    }
+}
+
+.overlay {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 2;
+}
+
+/* ANIMAÇÃO MOSTRAR OVERLAY */
+
+@keyframes showOverlay {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* ANIMAÇÃO DESVANECER OVERLAY */
+
+@keyframes hideOverlay {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
